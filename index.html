@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Passwordless Login</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #72edf2 10%, #5151e5 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      padding: 40px 32px;
+      min-width: 320px;
+      text-align: center;
+    }
+    h2 { color: #5151e5; }
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      margin: 10px 0 20px 0;
+      width: 90%;
+      font-size: 1em;
+    }
+    button {
+      background: #5151e5;
+      color: #fff;
+      padding: 10px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #72edf2;
+      color: #5151e5;
+    }
+    #msg {
+      color: #5151e5;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Passwordless Login</h2>
+    <input type="email" id="email" placeholder="Email"/>
+    <button onclick="sendMagicLink()">Send Login Link</button>
+    <p id="msg"></p>
+  </div>
+  <script>
+    async function sendMagicLink() {
+      const email = document.getElementById('email').value;
+      const res = await fetch('http://localhost:3000/request-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.text();
+      document.getElementById('msg').innerText = data;
+    }
+  </script>
+</body>
+</html>
